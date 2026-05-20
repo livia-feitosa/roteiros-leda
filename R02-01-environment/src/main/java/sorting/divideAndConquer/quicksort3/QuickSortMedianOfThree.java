@@ -1,5 +1,7 @@
 package sorting.divideAndConquer.quicksort3;
 
+import static util.Util.swap;
+
 import sorting.AbstractSorting;
 
 /**
@@ -19,8 +21,55 @@ import sorting.AbstractSorting;
 public class QuickSortMedianOfThree<T extends Comparable<T>> extends
 		AbstractSorting<T> {
 
+	@Override
 	public void sort(T[] array, int leftIndex, int rightIndex) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		if (array != null && leftIndex >= 0 && rightIndex < array.length && leftIndex < rightIndex) {			
+			quickSort(array, leftIndex, rightIndex);
+		}
+	}
+
+	private void quickSort(T[] array, int leftIndex, int rightIndex) {
+		if (leftIndex < rightIndex) {
+			if (rightIndex - leftIndex == 1) {
+				if (array[leftIndex].compareTo(array[rightIndex]) > 0) {
+					swap(array, leftIndex, rightIndex);
+				}
+			} else {
+				int pivot = particionar(array, leftIndex, rightIndex);
+				quickSort(array, leftIndex, pivot -1);
+				quickSort(array, pivot + 1, rightIndex);
+			}
+		}
+	}
+
+	private int particionar(T[] array, int leftIndex, int rightIndex) {
+		int mid = (leftIndex + rightIndex) / 2;
+
+		if (array[leftIndex].compareTo(array[mid]) > 0) {
+			swap(array, leftIndex, mid);
+		}
+
+		if (array[leftIndex].compareTo(array[rightIndex]) > 0) {
+			swap(array, leftIndex, rightIndex);
+		}
+
+		if (array[mid].compareTo(array[rightIndex]) > 0) {
+			swap(array, mid, rightIndex);
+		}
+
+
+		swap(array, mid, rightIndex - 1);
+		T pivot = array[rightIndex - 1];
+
+		int i = leftIndex;
+		for(int j = leftIndex + 1; j <= rightIndex - 2; j++) {
+			if(array[j].compareTo(pivot) <= 0) {
+				i++;
+				swap(array, i, j);
+			}
+		}
+
+		swap(array, i + 1, rightIndex -1);
+		return i + 1;
 	}
 }

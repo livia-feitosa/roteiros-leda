@@ -1,5 +1,7 @@
 package sorting.divideAndConquer;
 
+import java.util.Arrays;
+
 import sorting.AbstractSorting;
 
 /**
@@ -12,7 +14,7 @@ public class MergeSort<T extends Comparable<T>> extends AbstractSorting<T> {
 	
 	@Override
 	public void sort(T[] array, int leftIndex, int rightIndex) {
-		if (leftIndex < rightIndex) {
+		if (array != null && leftIndex >= 0 && rightIndex < array.length && leftIndex < rightIndex) {			
 			int middle = (leftIndex + rightIndex) / 2;
 			sort(array, leftIndex, middle);
 			sort(array, middle + 1, rightIndex);
@@ -22,8 +24,14 @@ public class MergeSort<T extends Comparable<T>> extends AbstractSorting<T> {
 
 	public void merge(T[] array, int leftIndex, int rightIndex) {
 		int middle = (leftIndex + rightIndex) / 2;
-		
-		int i = 0, j = 0, k = leftIndex;
+
+		T[] leftArray = Arrays.copyOfRange(array, leftIndex, middle + 1);
+		T[] rightArray = Arrays.copyOfRange(array, middle + 1, rightIndex + 1);
+
+		int i = 0, j  = 0, k = leftIndex;
+		int leftSize = leftArray.length;
+		int rightSize = rightArray.length;
+
 		while (i < leftSize && j < rightSize) {
 			if (leftArray[i].compareTo(rightArray[j]) <= 0) {
 				array[k++] = leftArray[i++];
