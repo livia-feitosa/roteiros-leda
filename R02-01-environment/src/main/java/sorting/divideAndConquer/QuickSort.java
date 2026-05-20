@@ -15,14 +15,14 @@ public class QuickSort<T extends Comparable<T>> extends AbstractSorting<T> {
 
 	@Override
 	public void sort(T[] array, int leftIndex, int rightIndex) {
-		if (array != null && rightIndex > 1) {
-			quickSort(array, 0, rightIndex -1);
+		if (array != null && leftIndex >= 0 && rightIndex < array.length && leftIndex < rightIndex) {			
+			quickSort(array, leftIndex, rightIndex);
 		}
 	}
 
 	private void quickSort(T[] array, int leftIndex, int rightIndex) {
 		if (leftIndex < rightIndex) {
-			int pivot = particionar(array, leftIndex, pivot -1);
+			int pivot = particionar(array, leftIndex, rightIndex);
 			quickSort(array, leftIndex, pivot -1);
 			quickSort(array, pivot + 1, rightIndex);
 		}
@@ -34,16 +34,16 @@ public class QuickSort<T extends Comparable<T>> extends AbstractSorting<T> {
 
 		swap(array, leftIndex, randPivot);
 
-		int pivot = (int) array[leftIndex];
+		T pivot = array[leftIndex];
 		int i = leftIndex;
 
 		for(int j = leftIndex + 1; j <= rightIndex; j++) {
-			if(array[j] <= pivot) {
+			if(array[j].compareTo(pivot) < 0) {
 				i++;
 				swap(array, i, j);
 			}
 		}
-		swap(array, pivot, i);
+		swap(array, leftIndex, i);
 		return i;
 	}
 }

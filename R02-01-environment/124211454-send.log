@@ -7,3 +7,33 @@
   <level>FINE</level>
   <message>File 124211454-LIVIA MARIA CANDIDO FEITOSA.zip was received. It was sent by LIVIA MARIA CANDIDO FEITOSA from IP 150.165.74.131 at 20-05-2026 08*18*40</message>
 </record>
+</log>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE log SYSTEM "logger.dtd">
+<log>
+<record>
+  <date>2026-05-20T13:33:45.409-0300</date>
+  <logger>LIVIA MARIA CANDIDO FEITOSA</logger>
+  <level>FINE</level>
+  <message>File 124211454-LIVIA MARIA CANDIDO FEITOSA.zip was received. It was sent by LIVIA MARIA CANDIDO FEITOSA from IP 192.168.50.90 at 20-05-2026 13*33*45</message>
+</record>
+</log>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE log SYSTEM "logger.dtd">
+<log>
+<record>
+  <date>2026-05-20T13:35:47.678-0300</date>
+  <logger>LIVIA MARIA CANDIDO FEITOSA</logger>
+  <level>FINE</level>
+  <message>File 124211454-LIVIA MARIA CANDIDO FEITOSA.zip was received. It was sent by LIVIA MARIA CANDIDO FEITOSA from IP 192.168.50.90 at 20-05-2026 13*35*47</message>
+</record>
+</log>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE log SYSTEM "logger.dtd">
+<log>
+<record>
+  <date>2026-05-20T13:38:50.258-0300</date>
+  <logger>LIVIA MARIA CANDIDO FEITOSA</logger>
+  <level>FINE</level>
+  <message>File 124211454-LIVIA MARIA CANDIDO FEITOSA.zip was received. It was sent by LIVIA MARIA CANDIDO FEITOSA from IP 192.168.50.90 at 20-05-2026 13*38*50</message>
+</record>
