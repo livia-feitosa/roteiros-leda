@@ -9,10 +9,45 @@ import sorting.AbstractSorting;
  * if the list has length == 1, it is already sorted.
  */
 public class MergeSort<T extends Comparable<T>> extends AbstractSorting<T> {
-
+	
 	@Override
 	public void sort(T[] array, int leftIndex, int rightIndex) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		if (leftIndex < rightIndex) {
+			int middle = (leftIndex + rightIndex) / 2;
+			sort(array, leftIndex, middle);
+			sort(array, middle + 1, rightIndex);
+			merge(array, leftIndex, middle, rightIndex);
+		}
+	}
+
+	public void merge(T[] array, int leftIndex, int middle, int rightIndex) {
+		int leftSize = middle - leftIndex + 1;
+		int rightSize = rightIndex - middle;
+
+		T[] leftArray = (T[]) new Comparable[leftSize];
+		T[] rightArray = (T[]) new Comparable[rightSize];
+
+		for (int i = 0; i < leftSize; i++) {
+			leftArray[i] = array[leftIndex + i];
+		}
+		for (int j = 0; j < rightSize; j++) {
+			rightArray[j] = array[middle + 1 + j];
+		}
+
+		int i = 0, j = 0, k = leftIndex;
+		while (i < leftSize && j < rightSize) {
+			if (leftArray[i].compareTo(rightArray[j]) <= 0) {
+				array[k++] = leftArray[i++];
+			} else {
+				array[k++] = rightArray[j++];
+			}
+		}
+
+		while (i < leftSize) {
+			array[k++] = leftArray[i++];
+		}
+		while (j < rightSize) {
+			array[k++] = rightArray[j++];
+		}
 	}
 }
