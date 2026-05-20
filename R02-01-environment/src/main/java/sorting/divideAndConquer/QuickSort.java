@@ -1,6 +1,7 @@
 package sorting.divideAndConquer;
 
 import sorting.AbstractSorting;
+import static util.Util.swap;
 
 /**
  * Quicksort is based on the divide-and-conquer paradigm. The algorithm chooses
@@ -14,7 +15,35 @@ public class QuickSort<T extends Comparable<T>> extends AbstractSorting<T> {
 
 	@Override
 	public void sort(T[] array, int leftIndex, int rightIndex) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		if (array != null && rightIndex > 1) {
+			quickSort(array, 0, rightIndex -1);
+		}
+	}
+
+	private void quickSort(T[] array, int leftIndex, int rightIndex) {
+		if (leftIndex < rightIndex) {
+			int pivot = particionar(array, leftIndex, pivot -1);
+			quickSort(array, leftIndex, pivot -1);
+			quickSort(array, pivot + 1, rightIndex);
+		}
+	}
+
+	private int particionar(T[] array, int leftIndex, int rightIndex) {
+		int range = rightIndex - leftIndex + 1;
+		int randPivot = (int) (Math.random() * range) + leftIndex;
+
+		swap(array, leftIndex, randPivot);
+
+		int pivot = (int) array[leftIndex];
+		int i = leftIndex;
+
+		for(int j = leftIndex + 1; j <= rightIndex; j++) {
+			if(array[j] <= pivot) {
+				i++;
+				swap(array, i, j);
+			}
+		}
+		swap(array, pivot, i);
+		return i;
 	}
 }
