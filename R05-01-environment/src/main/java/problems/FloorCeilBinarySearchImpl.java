@@ -31,4 +31,22 @@ public class FloorCeilBinarySearchImpl implements FloorCeil {
 		throw new UnsupportedOperationException("Not implemented yet!");
 	}
 
+	private Interger floorHelper(Interger [] array, Interger x, int leftIndex, int rightIndex) {
+		if(leftIndex <= rightIndex) {
+			int mid =  leftIndex + (rightIndex - leftIndex) / 2;
+		}
+/* 
+		if (array[mid] == x) {
+			//... 
+		}
+
+		if (array[mid] <= x) {
+			//...
+		}
+
+		if (array[mid] >= x) {
+			//...
+		}
+		*/
+		}
 }
