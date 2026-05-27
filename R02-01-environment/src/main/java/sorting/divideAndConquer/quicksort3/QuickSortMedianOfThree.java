@@ -11,24 +11,27 @@ import sorting.AbstractSorting;
  * desempenho perto do ótimo. Para aproximar a entrada do caso ótimo, diversas
  * abordagens podem ser utilizadas. Uma delas é usar a mediana de 3 para achar o
  * pivô. Essa técnica consiste no seguinte:
- * 1. Comparar o elemento mais a esquerda, o central e o mais a direita do intervalo.
+ * 1. Comparar o elemento mais a esquerda, o central e o mais a direita do
+ * intervalo.
  * 2. Ordenar os elementos, tal que: A[left] < A[center] < A[right].
  * 3. Adotar o A[center] como pivô.
  * 4. Colocar o pivô na penúltima posição A[right-1].
- * 5. Aplicar o particionamento considerando o vetor menor, de A[left+1] até A[right-1].
- * 6. Aplicar o algoritmo na particao a esquerda e na particao a direita do pivô.
+ * 5. Aplicar o particionamento considerando o vetor menor, de A[left+1] até
+ * A[right-1].
+ * 6. Aplicar o algoritmo na particao a esquerda e na particao a direita do
+ * pivô.
  */
 public class QuickSortMedianOfThree<T extends Comparable<T>> extends
 		AbstractSorting<T> {
 
 	@Override
 	public void sort(T[] array, int leftIndex, int rightIndex) {
-		if (array != null && leftIndex >= 0 && rightIndex < array.length && leftIndex < rightIndex) {			
-			quickSort(array, leftIndex, rightIndex);
+		if (array != null && leftIndex >= 0 && rightIndex < array.length && leftIndex < rightIndex) {
+			medianOfThree(array, leftIndex, rightIndex);
 		}
 	}
 
-	private void quickSort(T[] array, int leftIndex, int rightIndex) {
+	private void medianOfThree(T[] array, int leftIndex, int rightIndex) {
 		if (leftIndex < rightIndex) {
 			if (rightIndex - leftIndex == 1) {
 				if (array[leftIndex].compareTo(array[rightIndex]) > 0) {
@@ -36,8 +39,8 @@ public class QuickSortMedianOfThree<T extends Comparable<T>> extends
 				}
 			} else {
 				int pivot = particionar(array, leftIndex, rightIndex);
-				quickSort(array, leftIndex, pivot -1);
-				quickSort(array, pivot + 1, rightIndex);
+				medianOfThree(array, leftIndex, pivot - 1);
+				medianOfThree(array, pivot + 1, rightIndex);
 			}
 		}
 	}
@@ -57,19 +60,18 @@ public class QuickSortMedianOfThree<T extends Comparable<T>> extends
 			swap(array, mid, rightIndex);
 		}
 
-
 		swap(array, mid, rightIndex - 1);
 		T pivot = array[rightIndex - 1];
 
 		int i = leftIndex;
-		for(int j = leftIndex + 1; j <= rightIndex - 2; j++) {
-			if(array[j].compareTo(pivot) <= 0) {
+		for (int j = leftIndex + 1; j <= rightIndex - 2; j++) {
+			if (array[j].compareTo(pivot) <= 0) {
 				i++;
 				swap(array, i, j);
 			}
 		}
 
-		swap(array, i + 1, rightIndex -1);
+		swap(array, i + 1, rightIndex - 1);
 		return i + 1;
 	}
 }

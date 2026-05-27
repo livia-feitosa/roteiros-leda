@@ -82,9 +82,9 @@
 						</goals>
 						<configuration>
 							<!-- insira sua matricula -->
-							<matricula>INSIRA SEU NUMERO DE MATRICULA</matricula>
+							<matricula>124211454</matricula>
 							<!-- insira o ID correto da atividade e a turma -->
-							<roteiro>R0X-0X</roteiro>
+							<roteiro>R05-01</roteiro>
 							<!-- NÃO MODIFIQUE AS TAGS ABAIXO -->
 							<urlCurrentSemester>http://leda.computacao.ufcg.edu.br:81/api/geral/getCurrentSemester</urlCurrentSemester>
 							<urlSubmit>http://leda.computacao.ufcg.edu.br:81/api/submissoes/saveSubmission</urlSubmit>

@@ -35,5 +35,6 @@ public interface FloorCeil {
 	 * retornar null.
 	 */
 	public Integer ceil(Integer[] array, Integer x);
-	
+
+
 }

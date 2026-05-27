@@ -28,7 +28,9 @@ public class MergeSort<T extends Comparable<T>> extends AbstractSorting<T> {
 		T[] leftArray = Arrays.copyOfRange(array, leftIndex, middle + 1);
 		T[] rightArray = Arrays.copyOfRange(array, middle + 1, rightIndex + 1);
 
-		int i = 0, j  = 0, k = leftIndex;
+		int i = 0;
+		int j  = 0 ;
+		int k = leftIndex;
 		int leftSize = leftArray.length;
 		int rightSize = rightArray.length;
 

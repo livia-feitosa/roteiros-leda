@@ -17,18 +17,60 @@ package problems;
  * @author Adalberto
  *
  */
+
 public class FloorCeilBinarySearchImpl implements FloorCeil {
 
 	@Override
 	public Integer floor(Integer[] array, Integer x) {
-		// TODO implement your code here
-		throw new UnsupportedOperationException("Not implemented yet!");
+		Integer result = null;
+		if(array != null && array.length > 0 && x != null) {
+			result = helperFloor(array, x, 0, array.length - 1);
+		}
+		return result;
 	}
 
 	@Override
 	public Integer ceil(Integer[] array, Integer x) {
-		// TODO implement your code here
-		throw new UnsupportedOperationException("Not implemented yet!");
+		Integer result = null;
+		if(array != null && array.length > 0 && x != null) {
+			result = helperCeil(array, x, 0, array.length - 1);
+		}
+		return result;
 	}
 
+	private Integer helperFloor(Integer[] array, Integer x, Integer left, Integer right) {
+		Integer result = null;
+		if(left <= right) {
+			Integer mid = (left + right) / 2;
+			if(array[mid] == x) {
+				result = array[mid];
+			} else if(array[mid] > x) {
+				result = helperFloor(array, x, left, mid - 1);
+			} else {
+				result = helperFloor(array, x, mid + 1, right);
+				if(result == null) {
+					result = array[mid];
+				}
+			}
+		}
+		return result;
+	}
+
+	private Integer helperCeil(Integer[] array, Integer x, Integer left, Integer right) {
+		Integer result = null;
+		if(left <= right) {
+			Integer mid = (left + right) / 2;
+			if(array[mid] == x) {
+				result = array[mid];
+			} else if(array[mid] < x) {
+				result = helperCeil(array, x, mid + 1, right);
+			} else {
+				result = helperCeil(array, x, left, mid -1);
+				if(result == null) {
+					result = array[mid];
+				}
+			}
+		}
+		return result;
+	}
 }
