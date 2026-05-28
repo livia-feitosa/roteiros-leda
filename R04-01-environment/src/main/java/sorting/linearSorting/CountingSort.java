@@ -18,39 +18,34 @@ public class CountingSort extends AbstractSorting<Integer> {
 	@Override
 	public void sort(Integer[] array, int leftIndex, int rightIndex) {
 		if(array != null && leftIndex >= 0 && rightIndex < array.length && leftIndex < rightIndex) {
-			countingSort(array, leftIndex, rightIndex);
-		}
-	}
+			int maior = array[leftIndex];
+			for(int i = leftIndex; i <= rightIndex; i++) {
+				if (array[i] > maior) {
+					maior = array[i];
+				}
+			}
 
-	private void countingSort(Integer[] array, int leftIndex, int rightIndex) {
-		int maior = array[leftIndex];
-		for(int i = leftIndex; i <= rightIndex; i++) {
-			if (array[i] > maior) {
-				maior = array[i];
+			int[] C = new int[maior + 1];
+			Integer[] B = new Integer[array.length];
+
+			for(int i = leftIndex; i <= rightIndex; i++) {
+				C[array[i]]++;
+			}
+
+			for(int i = 1; i < C.length; i++) {
+				C[i] += C[i - 1];
+			}
+
+			for(int i = rightIndex; i >= leftIndex; i--) {
+				B[C[array[i]] -1] = array[i];
+				C[array[i]]--;
+			}
+		
+			int j = 0;
+			for(int i = leftIndex; i <= rightIndex; i++) {
+				array[i] = B[j];
+				j++;
 			}
 		}
-
-		int[] C = new int[maior + 1];
-		Integer[] B = new Integer[array.length];
-
-		for(int i = leftIndex; i <= rightIndex; i++) {
-			C[array[i]]++;
-		}
-
-		for(int i = 1; i < C.length; i++) {
-			C[i] += C[i - 1];
-		}
-
-		for(int i = rightIndex; i >= leftIndex; i--) {
-			B[C[array[i]] -1] = array[i];
-			C[array[i]]--;
-		}
-		
-		int j = 0;
-		for(int i = leftIndex; i <= rightIndex; i++) {
-			array[i] = B[j];
-			j++;
-		}
 	}
-
 }

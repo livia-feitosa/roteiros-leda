@@ -40,7 +40,7 @@ public class StudentTestSorting {
 	private void getImplementation() {
 		// TODO O aluno deve instanciar sua implementação abaixo ao invés de
 		// null
-		this.implementation = new sorting.linearSorting.CountingSort();
+		this.implementation = new sorting.linearSorting.ExtendedCountingSort();
 	}
 
 	public void populaVetorTamanhoPar(Integer[] arrayPadrao) {
