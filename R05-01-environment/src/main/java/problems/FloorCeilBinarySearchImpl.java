@@ -1,3 +1,4 @@
+/*
 package problems;
 
 /**
@@ -17,6 +18,8 @@ package problems;
  * @author Adalberto
  *
  */
+
+/* 
 public class FloorCeilBinarySearchImpl implements FloorCeil {
 
 	@Override
@@ -48,5 +51,6 @@ public class FloorCeilBinarySearchImpl implements FloorCeil {
 			//...
 		}
 		*/
-		}
+/*		}
 }
+*/
