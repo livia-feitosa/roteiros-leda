@@ -16,35 +16,76 @@ public class SingleLinkedListImpl<T> implements LinkedList<T> {
 	@Override
 	public int size() {
 		int size = 0;
-		SingleLinkedListImpl<T> aux = this.getHead();
+		SingleLinkedListNode<T> auxHead = getHead();
 
-		while(!aux.isNil()) {
+		while(!auxHead.isNIL()) {
 			size++;
-			aux = aux.getNext();
+			auxHead = auxHead.getNext();
 		}
 		return size;
 	}
 
 	@Override
 	public T search(T element) {
+		SingleLinkedListNode<T> auxHead = getHead();
+
+		while(!auxHead.isNIL() && !auxHead.getData().equals(element)) {
+			auxHead = auxHead.getNext();
+		}
+
+		return auxHead.getData();
 		
 	}
 
 	@Override
 	public void insert(T element) {
+		SingleLinkedListNode<T> auxHead = getHead();
+
+		if(element != null) {
+			if(head.isNIL()) {
+				SingleLinkedListNode<T> newHead = new SingleLinkedListNode<T>(element, auxHead);
+				setHead(newHead);
+			} else {
+				while(!auxHead.isNIL()) {
+					auxHead = auxHead.getNext();
+				}
+				auxHead.setData(element);
+				auxHead.setNext(new SingleLinkedListNode<>());
+			}
+		}
 		
 	}
 
 	@Override
 	public void remove(T element) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		if(!isEmpty() && element != null) {
+			SingleLinkedListNode auxHead = getHead();
+
+			while(!auxHead.isNIL() && !auxHead.getData().equals(element)) {
+				auxHead = auxHead.getNext();
+			}
+
+			if(!auxHead.isNIL()) {
+				auxHead.setData(auxHead.getNext().getData());
+				auxHead.setNext(auxHead.getNext().getNext());
+			}
+		}
+
 	}
 
 	@Override
 	public T[] toArray() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		SingleLinkedListNode<T> auxHead = getHead();
+		T[] array = (T[]) new Object[size()];
+
+		int count = 0;
+		while(!auxHead.isNIL()) {
+			array[count] = auxHead.getData();
+			auxHead = auxHead.getNext();
+			count++;
+		}
+
+		return array;
 	}
 
 	public SingleLinkedListNode<T> getHead() {
@@ -56,3 +97,4 @@ public class SingleLinkedListImpl<T> implements LinkedList<T> {
 	}
 
 }
+  
