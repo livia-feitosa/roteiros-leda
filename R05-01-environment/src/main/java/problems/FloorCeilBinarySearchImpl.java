@@ -1,3 +1,4 @@
+/*
 package problems;
 
 /**
@@ -18,6 +19,10 @@ package problems;
  *
  */
 
+<<<<<<< HEAD
+=======
+/* 
+>>>>>>> 3adb6fbd2d923c9502a866bf0b786a286b7cd0a1
 public class FloorCeilBinarySearchImpl implements FloorCeil {
 
 	@Override
@@ -38,6 +43,7 @@ public class FloorCeilBinarySearchImpl implements FloorCeil {
 		return result;
 	}
 
+<<<<<<< HEAD
 	private Integer helperFloor(Integer[] array, Integer x, Integer left, Integer right) {
 		Integer result = null;
 		if(left <= right) {
@@ -73,4 +79,25 @@ public class FloorCeilBinarySearchImpl implements FloorCeil {
 		}
 		return result;
 	}
+=======
+	private Interger floorHelper(Interger [] array, Interger x, int leftIndex, int rightIndex) {
+		if(leftIndex <= rightIndex) {
+			int mid =  leftIndex + (rightIndex - leftIndex) / 2;
+		}
+/* 
+		if (array[mid] == x) {
+			//... 
+		}
+
+		if (array[mid] <= x) {
+			//...
+		}
+
+		if (array[mid] >= x) {
+			//...
+		}
+		*/
+/*		}
+>>>>>>> 3adb6fbd2d923c9502a866bf0b786a286b7cd0a1
 }
+*/
