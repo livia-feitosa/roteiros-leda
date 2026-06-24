@@ -28,8 +28,8 @@ public class StudentTestLinkedList {
 
 	private void getImplementations() {
 		// TODO O aluno deve ajustar aqui para instanciar sua implementação
-		lista1 = new DoubleLinkedListImpl<>();
-		lista2 = new DoubleLinkedListImpl<>();
+		lista1 = new RecursiveSingleLinkedListImpl<>();
+		lista2 = new RecursiveSingleLinkedListImpl<>();
 
 	}
 

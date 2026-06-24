@@ -12,38 +12,62 @@ public class RecursiveSingleLinkedListImpl<T> implements LinkedList<T> {
 
 	@Override
 	public boolean isEmpty() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		return this.data == null;
 	}
 
 	@Override
 	public int size() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		int result = 0;
+		if(this.isEmpty()) {
+			result = 0;
+		} else {
+			result = 1 + this.next.size();
+		}
+		return result;
 	}
 
 	@Override
 	public T search(T element) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		T ans = null;
+		if(element != null && !this.isEmpty()) {
+			if(this.data.equals(element)) {
+				ans = this.data;
+			} else {
+				ans = this.next.search(element);
+			}
+		}
+		return ans;
 	}
 
 	@Override
 	public void insert(T element) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		if(element != null) {
+			if(this.isEmpty()) {
+				this.data = element;
+				this.next = new RecursiveSingleLinkedListImpl<>();
+			} else {
+				this.next.insert(element);
+			}
+		}
 	}
 
 	@Override
 	public void remove(T element) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		if(element != null && !this.isEmpty()) {
+			if(this.data.equals(element)) {
+				this.data = this.next.getData();
+				this.next = this.next.getNext();
+			} else {
+				this.next.remove(element);
+			}
+		}
 	}
 
 	@Override
 	public T[] toArray() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		T[] result = (T[]) new Object[this.size()];
+		getValues(result, this, 0);
+		return result;
 	}
 
 	public T getData() {
@@ -60,6 +84,13 @@ public class RecursiveSingleLinkedListImpl<T> implements LinkedList<T> {
 
 	public void setNext(RecursiveSingleLinkedListImpl<T> next) {
 		this.next = next;
+	}
+
+	private void getValues(T[] array, RecursiveSingleLinkedListImpl<T> node, int index) {
+		if(!node.isEmpty()) {
+			array[index] = node.getData();
+			getValues(array, node.getNext(), index + 1);
+		}
 	}
 
 }
