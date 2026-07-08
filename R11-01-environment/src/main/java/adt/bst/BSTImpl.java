@@ -2,6 +2,8 @@ package adt.bst;
 
 import java.util.List;
 
+import adt.bt.BTNode;
+
 public class BSTImpl<T extends Comparable<T>> implements BST<T> {
 
 	protected BSTNode<T> root;
@@ -21,14 +23,33 @@ public class BSTImpl<T extends Comparable<T>> implements BST<T> {
 
 	@Override
 	public int height() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		return this.height(this.root);
+	}
+
+	private int height(BTSNode<T> node) {
+		int r = -1;
+		if (!node.isEmpty()) {
+			r = 1 + Math.max(height((BSTNode<T>) node.getLeft()), height((BSTNode<T>) node.getRight()));
+		}
+		return r;
 	}
 
 	@Override
 	public BSTNode<T> search(T element) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		return this.search(this.root, element);
+	}
+
+	private BSTNode<T> search(BTNode<T> node, T element) {
+		BSTNode<T> ans = node;
+
+		if (!node.isEmpty() && element != null) {
+			if (node.getData().compareTo(element) > 0) {
+				ans = search((BSTNode<T>) node.getLeft(), element);
+			} else if (node.getData().compareTo(element) < 0) {
+				ans = search((BSTNode<T>) node.getRight(), element);
+			}
+		}
+		return ans;
 	}
 
 	@Override
@@ -39,26 +60,64 @@ public class BSTImpl<T extends Comparable<T>> implements BST<T> {
 
 	@Override
 	public BSTNode<T> maximum() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		BSTNode<T> maximum = null;
+		if (!this.isEmpty()) {
+			maximum = this.maximum(this.root);
+		}
+		return maximum;
+	}
+
+	private BSTNode<T> maximum(BSTNode<T> node) {
+		while (!node.getRight().isEmpty()) {
+			node = (BSTNode<T>) node.getRight();
+		}
+		return node;
 	}
 
 	@Override
 	public BSTNode<T> minimum() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		BSTNode<T> minimum = null;
+		if (!this.isEmpty()) {
+			minimum = this.minimum(this.root);
+		}
+		return minimum;
+	}
+
+	private BSTNode<T> minimum(BSTNode<T> node) {
+		while (!node.getLeft().isEmpty()) {
+			node = (BSTNode<T>) node.getLeft();
+		}
+		return node;
 	}
 
 	@Override
 	public BSTNode<T> sucessor(T element) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		BSTNode<T> elementNode = search(element);
+		BSTNode<T> sucessor = null;
+
+		if(element != null) {
+			if(!elementNode.getRight().isEmpty()) {
+				sucessor = minimum((BSTNode<T>)elementNode);
+			} else{
+				BSTNode<T> parentElementNode = (BSTNode) elementNode.getParent();
+				while(parentElementNode != null && elementNode.equals(parentElementNode)) {
+					elementNode = parentElementNode;
+					parentElementNode = (BSTNode<T>) parentElementNode.getParent();
+				}
+				sucessor = parentElementNode;
+			}
+		}
+		return sucessor
 	}
 
 	@Override
 	public BSTNode<T> predecessor(T element) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		BSTNode<T> elementNode = search(element);
+		BSTNode<T> predecessor = null;
+
+		if (element != null) {
+
+		}
 	}
 
 	@Override
