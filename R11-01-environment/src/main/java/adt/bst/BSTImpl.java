@@ -1,6 +1,7 @@
 package adt.bst;
 
 import java.util.List;
+import java.util.ArrayList;
 
 import adt.bt.BTNode;
 
@@ -26,7 +27,7 @@ public class BSTImpl<T extends Comparable<T>> implements BST<T> {
 		return this.height(this.root);
 	}
 
-	private int height(BTSNode<T> node) {
+	private int height(BSTNode<T> node) {
 		int r = -1;
 		if (!node.isEmpty()) {
 			r = 1 + Math.max(height((BSTNode<T>) node.getLeft()), height((BSTNode<T>) node.getRight()));
@@ -39,7 +40,7 @@ public class BSTImpl<T extends Comparable<T>> implements BST<T> {
 		return this.search(this.root, element);
 	}
 
-	private BSTNode<T> search(BTNode<T> node, T element) {
+	private BSTNode<T> search(BSTNode<T> node, T element) {
 		BSTNode<T> ans = node;
 
 		if (!node.isEmpty() && element != null) {
@@ -54,9 +55,28 @@ public class BSTImpl<T extends Comparable<T>> implements BST<T> {
 
 	@Override
 	public void insert(T element) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		if(element != null) {
+			this.insert(this.root, element);
+		}
 	}
+
+	private void insert(BSTNode<T> node, T element) {
+		if(node.isEmpty()) {
+			node.setData(element);
+			BSTNode<T> leftNil = new BSTNode<>();
+			leftNil.setParent(node);
+			node.setLeft(leftNil);
+			BSTNode<T> rightNil = new BSTNode<>();
+			rightNil.setParent(node);
+			node.setRight(rightNil);
+		} else {
+            if (element.compareTo(node.getData()) < 0) {
+                insert((BSTNode<T>) node.getLeft(), element);
+            } else if (element.compareTo(node.getData()) > 0) {
+                insert((BSTNode<T>) node.getRight(), element);
+            }
+        }
+    }
 
 	@Override
 	public BSTNode<T> maximum() {
@@ -95,19 +115,19 @@ public class BSTImpl<T extends Comparable<T>> implements BST<T> {
 		BSTNode<T> elementNode = search(element);
 		BSTNode<T> sucessor = null;
 
-		if(element != null) {
-			if(!elementNode.getRight().isEmpty()) {
-				sucessor = minimum((BSTNode<T>)elementNode);
-			} else{
+		if(element != null && !elementNode.isEmpty()) {
+			if (!elementNode.getRight().isEmpty()) {
+                sucessor = minimum((BSTNode<T>) elementNode.getRight());
+            } else {
 				BSTNode<T> parentElementNode = (BSTNode) elementNode.getParent();
-				while(parentElementNode != null && elementNode.equals(parentElementNode)) {
-					elementNode = parentElementNode;
-					parentElementNode = (BSTNode<T>) parentElementNode.getParent();
-				}
+				while (parentElementNode != null && !parentElementNode.isEmpty() && elementNode.equals(parentElementNode.getRight())) {
+                    elementNode = parentElementNode;
+                    parentElementNode = (BSTNode<T>) parentElementNode.getParent();
+                }
 				sucessor = parentElementNode;
 			}
 		}
-		return sucessor
+		return sucessor;
 	}
 
 	@Override
@@ -115,33 +135,110 @@ public class BSTImpl<T extends Comparable<T>> implements BST<T> {
 		BSTNode<T> elementNode = search(element);
 		BSTNode<T> predecessor = null;
 
-		if (element != null) {
+		if(element != null && !elementNode.isEmpty()) {
+			if (!elementNode.getLeft().isEmpty()) {
+				predecessor = maximum((BSTNode<T>) elementNode.getLeft());
+			} else {
+				BSTNode<T> parentElementNode = (BSTNode) elementNode.getParent();
+				while (parentElementNode != null && !parentElementNode.isEmpty() && elementNode.equals(parentElementNode.getLeft())) {
+					elementNode = parentElementNode;
+					parentElementNode = (BSTNode<T>) parentElementNode.getParent();
+				}
+				predecessor = parentElementNode;
+			}
+		}
+		return predecessor;
+    }
 
+	@Override
+	public void remove(T element) {
+		BSTNode<T> node = search(element);
+		if(element != null && !node.isEmpty()) {
+			this.remove(node);
+		}
+	}
+
+	private void remove(BSTNode<T> node) {
+		if(node.getLeft().isEmpty() && node.getRight().isEmpty()) {
+			node.setData(null);
+			node.setLeft(null);
+			node.setRight(null);
+		} else if(node.getLeft().isEmpty()) {
+			if(node.equals(this.root)) {
+				this.root = (BSTNode<T>) node.getRight();
+				this.root.setParent(null);
+			} else {
+				BSTNode<T> parent = (BSTNode<T>) node.getParent();
+				if(node.equals(parent.getLeft())) {
+					parent.setLeft(node.getRight());
+				} else {
+					parent.setRight(node.getRight());
+				}
+				node.getRight().setParent(parent);
+			}
+		} else if(node.getRight().isEmpty()) {
+			if(node.equals(this.root)) {
+				this.root = (BSTNode<T>) node.getLeft();
+				this.root.setParent(null);
+			} else {
+				BSTNode<T> parent = (BSTNode<T>) node.getParent();
+				if(node.equals(parent.getLeft())) {
+					parent.setLeft(node.getLeft());
+				} else {
+					parent.setRight(node.getLeft());
+				}
+				node.getLeft().setParent(parent);
+			}
+		} else {
+			BSTNode<T> sucessor = (BSTNode<T>) sucessor(node.getData());
+			node.setData(sucessor.getData());
+			remove(sucessor);
 		}
 	}
 
 	@Override
-	public void remove(T element) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+	public List<T> preOrder() {
+		List<T> result = new ArrayList<>();
+		this.preOrder(this.root, result);
+		return result;
 	}
 
-	@Override
-	public List<T> preOrder() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+	private void preOrder(BSTNode<T> node, List<T> result) {
+		if (!node.isEmpty()) {
+			result.add(node.getData());
+			preOrder((BSTNode<T>) node.getLeft(), result);
+			preOrder((BSTNode<T>) node.getRight(), result);
+		}
 	}
 
 	@Override
 	public List<T> order() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		List<T> result = new ArrayList<>();
+		this.order(this.root, result);
+		return result;
+	}
+
+	private void order(BSTNode<T> node, List<T> result) {
+		if (!node.isEmpty()) {
+			order((BSTNode<T>) node.getLeft(), result);
+			result.add(node.getData());
+			order((BSTNode<T>) node.getRight(), result);
+		}
 	}
 
 	@Override
 	public List<T> postOrder() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
+		List<T> result = new ArrayList<>();
+		this.postOrder(this.root, result);
+		return result;
+	}
+
+	private void postOrder(BSTNode<T> node, List<T> result) {
+		if (!node.isEmpty()) {
+			postOrder((BSTNode<T>) node.getLeft(), result);
+			postOrder((BSTNode<T>) node.getRight(), result);
+			result.add(node.getData());
+		}
 	}
 
 	/**

@@ -1,6 +1,7 @@
 package problems;
 
 import adt.bst.BSTImpl;
+import adt.bst.BSTNode;
 
 /**
  * Note que esta classe estende sua implementacao de BST (BSTImpl).
@@ -22,8 +23,40 @@ public class FloorCeilBSTImpl extends BSTImpl<Integer> implements FloorCeil {
 	 */
 	@Override
 	public Integer floor(Integer[] array, Integer numero) {
-		//TODO Implemente seu codigo aqui
-		throw new UnsupportedOperationException("Not implemented yet!");
+		this.root = new BSTNode<Integer>();
+		Integer floor = null;
+
+		if(array != null && array.length > 0) {
+			insertAll(array, 0);
+			floor = findFloor(this.root, numero, null);
+		}
+		return floor;
+	}
+
+	private void insertAll(Integer[] array, int index) {
+		if(index < array.length) {
+			if(array[index] != null) {
+				this.insert(array[index]);
+			}
+			insertAll(array, index + 1);
+		}
+	}
+
+	private Integer findFloor(BSTNode<Integer> node, Integer numero, Integer bestFloor) {
+		Integer result = bestFloor;
+		if(node != null && !node.isEmpty()) {
+			Integer nodeValue = node.getData();
+			int comparison = nodeValue.compareTo(numero);
+			
+			if(comparison == 0) {
+				result = nodeValue;
+			} else if(comparison < 0) {
+				result = findFloor((BSTNode<Integer>) node.getRight(), numero, nodeValue);
+			} else {
+				result = findFloor((BSTNode<Integer>) node.getLeft(), numero, bestFloor);
+			}
+		}
+		return result;
 	}
 
 	/**
@@ -40,8 +73,31 @@ public class FloorCeilBSTImpl extends BSTImpl<Integer> implements FloorCeil {
 	 */
 	@Override
 	public Integer ceil(Integer[] array, Integer numero) {
-		//TODO Implemente seu codigo aqui
-		throw new UnsupportedOperationException("Not implemented yet!");
+		this.root = new BSTNode<Integer>();
+		Integer ceil = null;
+
+		if(array != null && array.length > 0) {
+			insertAll(array, 0);
+			ceil = findCeil(this.root, numero, null);
+		}
+		return ceil;
+	}
+
+	private Integer findCeil(BSTNode<Integer> node, Integer numero, Integer bestCeil) {
+		Integer result = bestCeil;
+		if(node != null && !node.isEmpty()) {
+			Integer nodeValue = node.getData();
+			int comparison = nodeValue.compareTo(numero);
+			
+			if(comparison == 0) {
+				result = nodeValue;
+			} else if(comparison > 0) {
+				result = findCeil((BSTNode<Integer>) node.getLeft(), numero, nodeValue);
+			} else {
+				result = findCeil((BSTNode<Integer>) node.getRight(), numero, bestCeil);
+			}
+		}
+		return result;
 	}
 
 }
