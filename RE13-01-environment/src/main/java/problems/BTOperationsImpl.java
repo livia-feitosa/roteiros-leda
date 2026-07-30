@@ -30,15 +30,17 @@ public class BTOperationsImpl<T> implements BTOperations<T> {
     }
 
     public boolean isSimilar(BTNode<T> node1, BTNode<T> node2){
-        boolean isSimilar = false;
+        boolean r = false;
 
         if(node1.isEmpty() && node2.isEmpty()) {
-            isSimilar = true;
+            r = true;
         } else if(node1.isEmpty() || node2.isEmpty()) {
-            isSimilar = false;
-        } else{
-            isSimilar = isSimilar(node1.getLeft(), node2.getLeft()) && isSimilar(node1.getRight(), node2.getRight());
+            r = false;
+        } else {
+            r = isSimilar(node1.getLeft(), node2.getLeft()) && isSimilar(node1.getRight(), node2.getRight());
         }
-        return isSimilar;
+        return r;
     }
+
 }
+
