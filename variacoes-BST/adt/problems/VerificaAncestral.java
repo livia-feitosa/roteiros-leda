@@ -9,13 +9,14 @@ public class VerificaAncestral<T extends Comparable<T>> {
 
         if(!nodeA.isEmpty() && !nodeB.isEmpty()) {
             int comparacao = nodeB.getData().compareTo(nodeA.getData());
-
-            if(comparacao == 0) {
-                r = true;
-            } else if (comparacao < 0) {
-                r = verificaAncestral((BSTNode<T>)nodeA.getLeft(), nodeB);
+            if(nodeA.equals(nodeB)) {
+                r = true;   
             } else {
-                r = verificaAncestral((BSTNode<T>) nodeA.getRight(), nodeB);
+                if (comparacao < 0) {
+                    r = verificaAncestral((BSTNode<T>)nodeA.getLeft(), nodeB);
+                } else {
+                    r = verificaAncestral((BSTNode<T>) nodeA.getRight(), nodeB);
+                }
             }
         }
         return r;
